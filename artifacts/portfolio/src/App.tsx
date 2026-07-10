@@ -21,13 +21,29 @@ import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
+import { Analytics } from "@/components/Analytics";
+import { usePageView, useTrackSection } from "@/hooks/useAnalytics";
 
 const queryClient = new QueryClient();
+
+function TrackedSections() {
+  useTrackSection("about");
+  useTrackSection("skills");
+  useTrackSection("projects");
+  useTrackSection("experience");
+  useTrackSection("services");
+  useTrackSection("achievements");
+  useTrackSection("contact");
+  return null;
+}
 
 function Portfolio() {
   const [isDark, setIsDark] = useState(true);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [analyticsOpen, setAnalyticsOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+
+  usePageView();
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1600);
@@ -44,6 +60,10 @@ function Portfolio() {
         e.preventDefault();
         setCmdOpen((prev) => !prev);
       }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "A") {
+        e.preventDefault();
+        setAnalyticsOpen((prev) => !prev);
+      }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
@@ -55,6 +75,7 @@ function Portfolio() {
       <CustomCursor />
       <ScrollProgress />
       <Navbar isDark={isDark} toggleTheme={() => setIsDark((d) => !d)} />
+      <TrackedSections />
       <main>
         <Hero />
         <About />
@@ -69,6 +90,7 @@ function Portfolio() {
       </main>
       <Footer />
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+      <Analytics open={analyticsOpen} onClose={() => setAnalyticsOpen(false)} />
     </>
   );
 }

@@ -1,6 +1,5 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
   description: API specification
@@ -10,6 +9,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: analytics
+    description: Portfolio analytics
 paths:
   /healthz:
     get:
@@ -24,6 +25,39 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /analytics/track:
+    post:
+      operationId: trackEvent
+      tags: [analytics]
+      summary: Track a portfolio event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyticsEventInput"
+      responses:
+        "201":
+          description: Event tracked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrackResult"
+
+  /analytics/stats:
+    get:
+      operationId: getAnalyticsStats
+      tags: [analytics]
+      summary: Get portfolio analytics stats
+      responses:
+        "200":
+          description: Analytics stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +68,90 @@ components:
       required:
         - status
 
+    AnalyticsEventInput:
+      type: object
+      required:
+        - sessionId
+        - section
+        - eventType
+      properties:
+        sessionId:
+          type: string
+        section:
+          type: string
+        eventType:
+          type: string
+        referrer:
+          type: ["string", "null"]
+        userAgent:
+          type: ["string", "null"]
+        duration:
+          type: ["integer", "null"]
+
+    TrackResult:
+      type: object
+      required:
+        - ok
+      properties:
+        ok:
+          type: boolean
+
+    SectionStat:
+      type: object
+      required:
+        - section
+        - views
+      properties:
+        section:
+          type: string
+        views:
+          type: integer
+
+    DailyStat:
+      type: object
+      required:
+        - date
+        - views
+        - sessions
+      properties:
+        date:
+          type: string
+        views:
+          type: integer
+        sessions:
+          type: integer
+
+    AnalyticsStats:
+      type: object
+      required:
+        - totalViews
+        - totalSessions
+        - todayViews
+        - todaySessions
+        - weekViews
+        - topSections
+        - dailyStats
+        - topReferrers
+      properties:
+        totalViews:
+          type: integer
+        totalSessions:
+          type: integer
+        todayViews:
+          type: integer
+        todaySessions:
+          type: integer
+        weekViews:
+          type: integer
+        topSections:
+          type: array
+          items:
+            $ref: "#/components/schemas/SectionStat"
+        dailyStats:
+          type: array
+          items:
+            $ref: "#/components/schemas/DailyStat"
+        topReferrers:
+          type: array
+          items:
+            type: string
