@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { ArrowRight, Eye, Download, Code2, Braces, Hash, Zap, Triangle } from "lucide-react";
+import { ArrowRight, Eye, Code2, Braces, Hash, Zap, Triangle } from "lucide-react";
 import { AvailabilityBadge } from "./AvailabilityBadge";
 
 const stats = [
@@ -195,16 +195,6 @@ export const Hero = () => {
               >
                 View Projects <Eye size={16} />
               </motion.button>
-              <motion.a
-                href="/resume.pdf"
-                download
-                className="flex items-center gap-2 px-6 py-3 rounded-xl border border-[#7C3AED]/50 text-[#7C3AED] font-semibold text-sm hover:bg-[#7C3AED]/10 transition-colors"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.98 }}
-                data-testid="hero-resume-btn"
-              >
-                Resume <Download size={16} />
-              </motion.a>
             </motion.div>
 
             {/* Stats */}

@@ -17,17 +17,17 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>;
 
 const contactInfo = [
-  { icon: Mail, label: "Email", value: "shivam@kryzen.in", href: "mailto:shivam@kryzen.in" },
+  { icon: Mail, label: "Email", value: "shivamtiwariiofficiall@gmail.com", href: "mailto:shivamtiwariiofficiall@gmail.com" },
   { icon: Phone, label: "Phone", value: "+91 XXXXX XXXXX", href: "tel:+91XXXXXXXXXX" },
   { icon: MapPin, label: "Location", value: "India", href: "#" },
 ];
 
 const socials = [
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/tshiivam0205", color: "#0077B5" },
-  { icon: Github, label: "GitHub", href: "https://github.com/shivamtiwari", color: "#FFFFFF" },
+  { icon: Github, label: "GitHub", href: "https://github.com/shiivam0205", color: "#FFFFFF" },
   { icon: Instagram, label: "Instagram", href: "https://instagram.com/Velorix.iio", color: "#E4405F" },
   { icon: MessageCircle, label: "WhatsApp", href: "https://wa.me/918881632054", color: "#25D366" },
-  { icon: Mail, label: "Email", href: "mailto:shivam@kryzen.in", color: "#00E5FF" },
+  { icon: Mail, label: "Email", href: "mailto:shivamtiwariiofficiall@gmail.com", color: "#00E5FF" },
 ];
 
 export const Contact = () => {

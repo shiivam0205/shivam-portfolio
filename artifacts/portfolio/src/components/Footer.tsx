@@ -4,11 +4,11 @@ import { ArrowUp, Mail, Github, Linkedin, Instagram, MessageCircle } from "lucid
 
 const quickLinks = ["Home", "About", "Skills", "Projects", "Experience", "Services", "Contact"];
 const socials = [
-  { Icon: Linkedin, href: "#", label: "LinkedIn" },
-  { Icon: Github, href: "#", label: "GitHub" },
-  { Icon: Instagram, href: "#", label: "Instagram" },
-  { Icon: MessageCircle, href: "#", label: "WhatsApp" },
-  { Icon: Mail, href: "mailto:shivam@kryzen.in", label: "Email" },
+  { Icon: Linkedin, href: "https://www.linkedin.com/in/tshiivam0205", label: "LinkedIn" },
+  { Icon: Github, href: "https://github.com/shiivam0205", label: "GitHub" },
+  { Icon: Instagram, href: "https://instagram.com/Velorix.iio", label: "Instagram" },
+  { Icon: MessageCircle, href: "https://wa.me/918881632054", label: "WhatsApp" },
+  { Icon: Mail, href: "mailto:shivamtiwariiofficiall@gmail.com", label: "Email" },
 ];
 
 export const Footer = () => {
@@ -83,7 +83,7 @@ export const Footer = () => {
             <div>
               <p className="text-sm font-semibold text-white mb-4 uppercase tracking-wider">Contact</p>
               <div className="space-y-2">
-                <p className="text-sm text-[#A0AEC0]">shivam@kryzen.in</p>
+                <p className="text-sm text-[#A0AEC0]">shivamtiwariiofficiall@gmail.com</p>
                 <p className="text-sm text-[#A0AEC0]">+91 XXXXX XXXXX</p>
                 <p className="text-sm text-[#A0AEC0]">India</p>
               </div>

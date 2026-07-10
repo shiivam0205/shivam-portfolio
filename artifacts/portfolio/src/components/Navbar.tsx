@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Moon, Sun, Download, Menu, X } from "lucide-react";
+import { Moon, Sun, Menu, X } from "lucide-react";
 import { AvailabilityBadge } from "./AvailabilityBadge";
 
 const navLinks = [
@@ -85,16 +85,6 @@ export const Navbar = ({ isDark, toggleTheme }: NavbarProps) => {
             >
               {isDark ? <Sun size={16} /> : <Moon size={16} />}
             </motion.button>
-            <motion.a
-              href="/resume.pdf"
-              download
-              className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#00E5FF]/50 text-[#00E5FF] text-sm font-medium hover:bg-[#00E5FF]/10 transition-all duration-200"
-              whileHover={{ scale: 1.03, boxShadow: "0 0 15px rgba(0,229,255,0.3)" }}
-              data-testid="nav-resume"
-            >
-              <Download size={14} />
-              Resume
-            </motion.a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -147,9 +137,6 @@ export const Navbar = ({ isDark, toggleTheme }: NavbarProps) => {
                 <button onClick={toggleTheme} className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-[#A0AEC0]">
                   {isDark ? <Sun size={16} /> : <Moon size={16} />}
                 </button>
-                <a href="/resume.pdf" download className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#00E5FF]/50 text-[#00E5FF] text-sm">
-                  <Download size={14} /> Resume
-                </a>
               </div>
             </div>
           </motion.div>
