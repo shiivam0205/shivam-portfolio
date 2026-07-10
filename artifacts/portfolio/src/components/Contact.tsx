@@ -23,10 +23,10 @@ const contactInfo = [
 ];
 
 const socials = [
-  { icon: Linkedin, label: "LinkedIn", href: "#", color: "#0077B5" },
-  { icon: Github, label: "GitHub", href: "#", color: "#FFFFFF" },
-  { icon: Instagram, label: "Instagram", href: "#", color: "#E4405F" },
-  { icon: MessageCircle, label: "WhatsApp", href: "#", color: "#25D366" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/shivamtiwari", color: "#0077B5" },
+  { icon: Github, label: "GitHub", href: "https://github.com/shivamtiwari", color: "#FFFFFF" },
+  { icon: Instagram, label: "Instagram", href: "https://instagram.com/Velorix.iio", color: "#E4405F" },
+  { icon: MessageCircle, label: "WhatsApp", href: "https://wa.me/918881632054", color: "#25D366" },
   { icon: Mail, label: "Email", href: "mailto:shivam@kryzen.in", color: "#00E5FF" },
 ];
 

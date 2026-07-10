@@ -11,4 +11,6 @@ export * from './analyticsStats';
 export * from './dailyStat';
 export * from './healthStatus';
 export * from './sectionStat';
+export * from './siteSettings';
+export * from './siteSettingsUpdate';
 export * from './trackResult';

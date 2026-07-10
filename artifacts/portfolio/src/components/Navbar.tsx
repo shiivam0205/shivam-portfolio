@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun, Download, Menu, X } from "lucide-react";
+import { AvailabilityBadge } from "./AvailabilityBadge";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -75,6 +76,7 @@ export const Navbar = ({ isDark, toggleTheme }: NavbarProps) => {
 
           {/* Actions */}
           <div className="hidden lg:flex items-center gap-3">
+            <AvailabilityBadge />
             <motion.button
               onClick={toggleTheme}
               className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-[#A0AEC0] hover:text-white hover:border-white/30 transition-all duration-200"

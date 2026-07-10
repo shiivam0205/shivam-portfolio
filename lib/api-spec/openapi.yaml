@@ -11,6 +11,8 @@ tags:
     description: Health operations
   - name: analytics
     description: Portfolio analytics
+  - name: settings
+    description: Site configuration
 paths:
   /healthz:
     get:
@@ -57,6 +59,36 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AnalyticsStats"
+
+  /settings:
+    get:
+      operationId: getSettings
+      tags: [settings]
+      summary: Get site settings
+      responses:
+        "200":
+          description: Current settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteSettings"
+    patch:
+      operationId: updateSettings
+      tags: [settings]
+      summary: Update site settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SiteSettingsUpdate"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteSettings"
 
 components:
   schemas:
@@ -155,3 +187,19 @@ components:
           type: array
           items:
             type: string
+
+    SiteSettings:
+      type: object
+      required:
+        - availableForHire
+      properties:
+        availableForHire:
+          type: boolean
+
+    SiteSettingsUpdate:
+      type: object
+      required:
+        - availableForHire
+      properties:
+        availableForHire:
+          type: boolean

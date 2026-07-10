@@ -47,3 +47,11 @@ export interface AnalyticsStats {
   topReferrers: string[];
 }
 
+export interface SiteSettings {
+  availableForHire: boolean;
+}
+
+export interface SiteSettingsUpdate {
+  availableForHire: boolean;
+}
+

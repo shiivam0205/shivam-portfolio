@@ -56,3 +56,23 @@ export const GetAnalyticsStatsResponse = zod.object({
 })
 
 
+/**
+ * @summary Get site settings
+ */
+export const GetSettingsResponse = zod.object({
+  "availableForHire": zod.boolean()
+})
+
+
+/**
+ * @summary Update site settings
+ */
+export const UpdateSettingsBody = zod.object({
+  "availableForHire": zod.boolean()
+})
+
+export const UpdateSettingsResponse = zod.object({
+  "availableForHire": zod.boolean()
+})
+
+

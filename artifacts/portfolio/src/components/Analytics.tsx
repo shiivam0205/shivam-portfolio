@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useGetAnalyticsStats } from "@workspace/api-client-react";
+import { useGetAnalyticsStats, useGetSettings, useUpdateSettings } from "@workspace/api-client-react";
 import type { SectionStat, DailyStat } from "@workspace/api-client-react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
 } from "recharts";
-import { X, Eye, Users, TrendingUp, Activity, Globe, Calendar } from "lucide-react";
+import { X, Eye, Users, TrendingUp, Activity, Globe, Calendar, Briefcase } from "lucide-react";
 
 interface Props {
   open: boolean;
@@ -69,11 +69,16 @@ export function Analytics({ open, onClose }: Props) {
       refetchInterval: open ? 15000 : false,
     } as Parameters<typeof useGetAnalyticsStats>[0] extends { query?: infer Q } ? Q : never,
   });
+  const { data: settings, refetch: refetchSettings } = useGetSettings({
+    query: { enabled: open } as Parameters<typeof useGetSettings>[0] extends { query?: infer Q } ? Q : never,
+  });
+  const { mutate: updateSettings, isPending: updatingSettings } = useUpdateSettings();
 
   useEffect(() => {
     if (!open) return;
     void refetch();
-  }, [open, refetch]);
+    void refetchSettings();
+  }, [open, refetch, refetchSettings]);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -281,6 +286,45 @@ export function Analytics({ open, onClose }: Props) {
                           No referrer data yet
                         </div>
                       )}
+                    </div>
+                  </div>
+
+                  {/* Availability Toggle */}
+                  <div className="glass-card p-5 rounded-2xl">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 rounded-lg" style={{ background: "rgba(0,229,255,0.1)" }}>
+                          <Briefcase size={16} style={{ color: "#00E5FF" }} />
+                        </div>
+                        <div>
+                          <p className="text-sm font-semibold text-white">Available for Hire</p>
+                          <p className="text-xs text-[#A0AEC0] mt-0.5">
+                            {settings?.availableForHire
+                              ? "Badge is visible to all visitors"
+                              : "Badge is hidden from visitors"}
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        onClick={() => {
+                          updateSettings(
+                            { data: { availableForHire: !(settings?.availableForHire ?? true) } },
+                            { onSuccess: () => void refetchSettings() },
+                          );
+                        }}
+                        disabled={updatingSettings}
+                        className="relative w-12 h-6 rounded-full transition-all duration-300 focus:outline-none disabled:opacity-50"
+                        style={{
+                          background: settings?.availableForHire
+                            ? "linear-gradient(90deg, #00E5FF, #7C3AED)"
+                            : "rgba(255,255,255,0.1)",
+                        }}
+                      >
+                        <span
+                          className="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all duration-300"
+                          style={{ left: settings?.availableForHire ? "calc(100% - 1.375rem)" : "0.125rem" }}
+                        />
+                      </button>
                     </div>
                   </div>
 

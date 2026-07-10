@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import { ArrowRight, Eye, Download, Code2, Braces, Hash, Zap, Triangle } from "lucide-react";
+import { AvailabilityBadge } from "./AvailabilityBadge";
 
 const stats = [
   { value: "20+", label: "Projects" },
@@ -115,10 +116,8 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#22C55E]/30 bg-[#22C55E]/10"
             >
-              <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-              <span className="text-sm text-[#22C55E] font-medium">Available for Work</span>
+              <AvailabilityBadge />
             </motion.div>
 
             {/* Greeting */}
