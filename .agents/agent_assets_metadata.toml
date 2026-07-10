@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "NZ2jqs6LZXEjuUzjJ0jog"
+uri = "file://artifacts/portfolio/public/avatar.png"
+type = "image"
+title = "male bitmoji avatar"

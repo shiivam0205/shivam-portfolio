@@ -244,8 +244,8 @@ export const Hero = () => {
               style={{ border: "1px solid rgba(0,229,255,0.2)", boxShadow: "0 0 60px rgba(0,229,255,0.08), 0 0 120px rgba(124,58,237,0.05)" }}
             >
               {/* Avatar */}
-              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#00E5FF] to-[#7C3AED] flex items-center justify-center text-3xl font-bold text-black">
-                ST
+              <div className="w-24 h-24 rounded-2xl overflow-hidden" style={{ boxShadow: "0 0 20px rgba(0,229,255,0.3)", border: "2px solid rgba(0,229,255,0.3)" }}>
+                <img src="/avatar.png" alt="Shivam Tiwari" className="w-full h-full object-cover" />
               </div>
 
               {/* Code snippet decoration */}

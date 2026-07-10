@@ -101,7 +101,7 @@ export const Footer = () => {
           {/* Bottom bar */}
           <div className="border-t border-white/08 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-xs text-[#A0AEC0]">© 2025 Shivam Tiwari. All Rights Reserved.</p>
-            <p className="text-xs text-[#A0AEC0]">Built with React, TypeScript & Framer Motion</p>
+            <p className="text-xs text-[#A0AEC0]">Designed by Shivam Tiwari</p>
           </div>
         </div>
       </footer>

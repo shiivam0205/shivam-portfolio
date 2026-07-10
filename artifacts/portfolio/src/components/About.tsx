@@ -4,7 +4,7 @@ import { MapPin, Mail, Phone, Globe } from "lucide-react";
 
 const info = [
   { icon: MapPin, label: "Location", value: "India" },
-  { icon: Mail, label: "Email", value: "shivam@kryzen.in" },
+  { icon: Mail, label: "Email", value: "shivamtiwariiofficiall@gmail.com" },
   { icon: Phone, label: "Phone", value: "+91 XXXXX XXXXX" },
   { icon: Globe, label: "Languages", value: "English, Hindi" },
 ];
@@ -88,10 +88,10 @@ export const About = () => {
             {/* Avatar */}
             <div className="flex items-center gap-5">
               <div
-                className="w-24 h-24 rounded-2xl flex items-center justify-center text-3xl font-bold text-black flex-shrink-0"
-                style={{ background: "linear-gradient(135deg, #00E5FF, #7C3AED)", boxShadow: "0 0 30px rgba(0,229,255,0.3)" }}
+                className="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0"
+                style={{ boxShadow: "0 0 30px rgba(0,229,255,0.3)", border: "2px solid rgba(0,229,255,0.3)" }}
               >
-                ST
+                <img src="/avatar.png" alt="Shivam Tiwari" className="w-full h-full object-cover" />
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white" style={{ fontFamily: "var(--app-font-display)" }}>Shivam Tiwari</h3>
