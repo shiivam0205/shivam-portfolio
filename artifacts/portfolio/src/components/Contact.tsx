@@ -18,7 +18,7 @@ type FormData = z.infer<typeof schema>;
 
 const contactInfo = [
   { icon: Mail, label: "Email", value: "shivamtiwariiofficiall@gmail.com", href: "mailto:shivamtiwariiofficiall@gmail.com" },
-  { icon: Phone, label: "Phone", value: "+91 XXXXX XXXXX", href: "tel:+91XXXXXXXXXX" },
+  { icon: Phone, label: "Phone", value: "+91 88816 32054", href: "tel:+918881632054" },
   { icon: MapPin, label: "Location", value: "India", href: "#" },
 ];
 

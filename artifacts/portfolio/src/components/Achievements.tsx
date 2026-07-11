@@ -10,10 +10,10 @@ const achievements = [
 ];
 
 const education = [
-  { institution: "LTR Institute", degree: "Professional Certification", period: "2023 – 2024", color: "#00E5FF" },
-  { institution: "Galgotias University", degree: "B.Tech Computer Science", period: "2019 – 2023", color: "#7C3AED" },
-  { institution: "National Inter College", degree: "Intermediate (Class XII)", period: "2018 – 2019", color: "#22C55E" },
-  { institution: "St Joseph's School", degree: "High School (Class X)", period: "2016 – 2017", color: "#F59E0B" },
+  { institution: "LTR Institute", degree: "Professional Certification", color: "#00E5FF" },
+  { institution: "Galgotias University", degree: "B.Tech Computer Science", color: "#7C3AED" },
+  { institution: "National Inter College", degree: "Intermediate (Class XII)", color: "#22C55E" },
+  { institution: "Saraswati Vidya Mandir", degree: "High School (Class X)", color: "#F59E0B" },
 ];
 
 export const Achievements = () => {
@@ -79,7 +79,7 @@ export const Achievements = () => {
               >
                 <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 z-10"
                   style={{ background: `linear-gradient(135deg, ${edu.color}30, ${edu.color}10)`, border: `2px solid ${edu.color}60` }}>
-                  <span className="text-xs font-bold" style={{ color: edu.color }}>{edu.period.split(" – ")[0].slice(-2)}</span>
+                  <span className="text-xs font-bold" style={{ color: edu.color }}>{edu.institution.charAt(0)}</span>
                 </div>
                 <motion.div
                   className="flex-1 glass-card rounded-xl p-4"
@@ -87,7 +87,6 @@ export const Achievements = () => {
                 >
                   <h4 className="text-base font-bold text-white" style={{ fontFamily: "var(--app-font-display)" }}>{edu.institution}</h4>
                   <p className="text-sm text-[#A0AEC0]">{edu.degree}</p>
-                  <p className="text-xs mt-1" style={{ color: edu.color }}>{edu.period}</p>
                 </motion.div>
               </motion.div>
             ))}

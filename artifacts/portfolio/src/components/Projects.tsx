@@ -18,10 +18,10 @@ const projects = [
     filter: "Healthcare",
   },
   {
-    title: "St Joseph's School",
+    title: "BizLaunch Pro",
     category: "Web Dev",
-    desc: "Complete institutional website with admin portal, student management, and event calendar for a renowned school.",
-    longDesc: "A modern, responsive school website featuring an admin portal for managing students, staff, events, and announcements. Built with performance and accessibility in mind, ensuring a smooth experience for students, parents, and teachers.",
+    desc: "All-in-one business landing page platform with CMS, lead capture forms, and analytics for small businesses.",
+    longDesc: "BizLaunch Pro empowers small businesses to go online fast. It features a drag-friendly CMS, SEO-optimized templates, built-in lead capture, Google Analytics integration, and a dashboard for tracking conversions — all without any coding knowledge required.",
     tags: ["Next.js", "Tailwind CSS", "Firebase", "Admin Portal"],
     gradient: "from-[#7C3AED]/30 to-[#00E5FF]/20",
     accentColor: "#7C3AED",

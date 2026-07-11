@@ -25,7 +25,7 @@ const testimonials = [
     rating: 5,
   },
   {
-    name: "Sarah Johnson",
+    name: "Neha Kapoor",
     role: "Marketing Director",
     company: "Fashion Brand",
     text: "The website Shivam built for us is stunning. Every detail is polished, the animations are smooth, and our conversion rate increased by 40%.",

@@ -22,6 +22,7 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Analytics } from "@/components/Analytics";
+import { Background3D } from "@/components/Background3D";
 import { usePageView, useTrackSection } from "@/hooks/useAnalytics";
 
 const queryClient = new QueryClient();
@@ -71,6 +72,7 @@ function Portfolio() {
 
   return (
     <>
+      <Background3D />
       <AnimatePresence>{loading && <PageLoader />}</AnimatePresence>
       <CustomCursor />
       <ScrollProgress />
