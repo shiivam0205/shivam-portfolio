@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import { ArrowRight, Eye, Code2, Braces, Hash, Zap, Triangle } from "lucide-react";
 import { AvailabilityBadge } from "./AvailabilityBadge";
+import { useGetAnalyticsStats } from "@workspace/api-client-react";
 
 const stats = [
   { value: "20+", label: "Projects" },
@@ -22,6 +23,26 @@ const floatingIcons = [
 export const Hero = () => {
   const heroRef = useRef<HTMLDivElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [prevViews, setPrevViews] = useState<number | null>(null);
+  const [flash, setFlash] = useState(false);
+
+  const { data: analyticsData } = useGetAnalyticsStats({
+    query: { refetchInterval: 30000 } as Parameters<typeof useGetAnalyticsStats>[0] extends { query?: infer Q } ? Q : never,
+  });
+
+  const totalViews = analyticsData?.totalViews ?? null;
+
+  useEffect(() => {
+    if (totalViews === null) return;
+    if (prevViews !== null && totalViews > prevViews) {
+      setFlash(true);
+      const t = setTimeout(() => setFlash(false), 800);
+      return () => clearTimeout(t);
+    }
+    setPrevViews(totalViews);
+    return undefined;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [totalViews]);
 
   useEffect(() => {
     const handleMouse = (e: MouseEvent) => {
@@ -196,6 +217,38 @@ export const Hero = () => {
                 View Projects <Eye size={16} />
               </motion.button>
             </motion.div>
+
+            {/* Live visitor count badge */}
+            <AnimatePresence>
+              {totalViews !== null && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  className="flex items-center gap-2 w-fit"
+                >
+                  <motion.div
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium"
+                    animate={{
+                      boxShadow: flash
+                        ? ["0 0 0px rgba(0,229,255,0)", "0 0 16px rgba(0,229,255,0.6)", "0 0 0px rgba(0,229,255,0)"]
+                        : "0 0 8px rgba(0,229,255,0.15)",
+                    }}
+                    style={{
+                      background: "rgba(0,229,255,0.06)",
+                      border: "1px solid rgba(0,229,255,0.2)",
+                    }}
+                  >
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00E5FF] opacity-60" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00E5FF]" />
+                    </span>
+                    <span className="text-[#00E5FF]">
+                      {totalViews.toLocaleString()} portfolio views
+                    </span>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Stats */}
             <motion.div
