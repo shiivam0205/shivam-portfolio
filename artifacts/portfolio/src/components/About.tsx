@@ -5,7 +5,7 @@ import { MapPin, Mail, Phone, Globe } from "lucide-react";
 const info = [
   { icon: MapPin, label: "Location", value: "India" },
   { icon: Mail, label: "Email", value: "shivamtiwariiofficiall@gmail.com" },
-  { icon: Phone, label: "Phone", value: "+91 XXXXX XXXXX" },
+  { icon: Phone, label: "Phone", value: "+91 88816 32054" },
   { icon: Globe, label: "Languages", value: "English, Hindi" },
 ];
 
