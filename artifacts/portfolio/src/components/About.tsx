@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { MapPin, Mail, Phone, Globe } from "lucide-react";
+import { GitHubStats } from "./GitHubStats";
 
 const info = [
   { icon: MapPin, label: "Location", value: "India" },
@@ -198,6 +199,9 @@ export const About = () => {
             </div>
           </motion.div>
         </div>
+
+        {/* GitHub live stats */}
+        <GitHubStats />
       </div>
     </section>
   );
