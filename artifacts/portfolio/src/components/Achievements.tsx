@@ -13,7 +13,7 @@ const education = [
   { institution: "LTR Institute", degree: "Professional Certification", color: "#00E5FF" },
   { institution: "Galgotias University", degree: "B.Tech Computer Science", color: "#7C3AED" },
   { institution: "National Inter College", degree: "Intermediate (Class XII)", color: "#22C55E" },
-  { institution: "Saraswati Vidya Mandir", degree: "High School (Class X)", color: "#F59E0B" },
+  { institution: "St. Joseph's School", degree: "High School (Class X)", color: "#F59E0B" },
 ];
 
 export const Achievements = () => {
